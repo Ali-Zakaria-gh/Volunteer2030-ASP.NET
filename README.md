@@ -6,6 +6,7 @@ A web-based volunteering management platform built with **ASP.NET Core MVC (.NET
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Disabled Features in This Public Release](#disabled-features-in-this-public-release)
 - [Tech Stack](#tech-stack)
@@ -14,6 +15,23 @@ A web-based volunteering management platform built with **ASP.NET Core MVC (.NET
 - [Optional: Re-enabling AI Assistant & Email Notifications Locally](#optional-re-enabling-ai-assistant--email-notifications-locally)
 - [Project Structure](#project-structure)
 - [Security Notes](#security-notes)
+
+---
+
+## Screenshots
+
+### Home Page
+![Home Page Hero](docs/screenshots/home-hero.jpg)
+
+![Mission, Goals & Vision 2030](docs/screenshots/home-mission-footer.png)
+
+### Explore Opportunities & Filtering
+![Explore Opportunities](docs/screenshots/opportunities-explore.jpg)
+
+![Volunteer Opportunities Grid](docs/screenshots/opportunities-cards.jpg)
+
+### Contact Us
+![Contact Us Page](docs/screenshots/contact-us.jpg)
 
 ---
 
