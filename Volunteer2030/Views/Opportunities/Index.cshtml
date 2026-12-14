@@ -1,0 +1,122 @@
+@model IEnumerable<Volunteer2030.Models.Opportunity>
+
+@{
+    ViewData["Title"] = "Opportunities";
+}
+
+<div class="container-fluid py-5 px-lg-5" style="background: linear-gradient(180deg, #f0f4f2 0%, #ffffff 100%); min-height: 100vh;">
+    <!-- Premium Header -->
+    <div class="text-center mb-5 animate-fade-up">
+        <h1 class="display-4 fw-bold text-success mb-2">Explore Opportunities</h1>
+        <p class="text-muted fs-5">Make a difference in your community today.</p>
+    </div>
+
+    <!-- Stunning Filter Bar -->
+    <div class="premium-filter-bar d-flex align-items-center justify-content-between mb-5 animate-fade-up delay-1">
+        <div class="d-flex align-items-center flex-grow-1">
+            <form asp-action="Index" method="get" class="d-flex gap-3 flex-grow-1 me-4">
+                <select name="clubFilter" class="form-select border-0 bg-white rounded-pill px-4 shadow-sm" style="max-width: 220px;" onchange="this.form.submit()">
+                    <option value="">All Clubs</option>
+                    @if (ViewBag.Clubs != null)
+                    {
+                        foreach (var club in ViewBag.Clubs)
+                        {
+                            <option value="@club" selected="@(ViewBag.CurrentFilter == club)">@club</option>
+                        }
+                    }
+                </select>
+                <div class="input-group flex-grow-1 shadow-sm rounded-pill overflow-hidden">
+                    <input type="text" name="searchString" class="form-control border-0 bg-white px-4" placeholder="Search opportunities, titles, or clubs..." value="@ViewBag.SearchString" />
+                    <button class="btn btn-white border-0 px-4" type="submit">
+                        <i class="bi bi-search text-success"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <a asp-action="Create" class="btn btn-success btn-lg rounded-pill px-5 shadow fw-bold border-0" style="background: linear-gradient(135deg, #1a4d2e 0%, #34a853 100%);">
+            <i class="bi bi-plus-circle-fill me-2"></i>Create New
+        </a>
+    </div>
+
+    <!-- Opportunity Grid -->
+    <div class="row g-5">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-xl-4 col-md-6 animate-fade-up">
+                    <div class="card opp-premium-card">
+                        <!-- Discreet Admin Strip (Top Left) -->
+                        <div class="opp-admin-strip">
+                            <a asp-action="Edit" asp-route-id="@item.OppID" class="opp-admin-btn edit" title="Edit Opportunity">
+                                <i class="bi bi-pencil-fill"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.OppID" class="opp-admin-btn delete" title="Delete Opportunity">
+                                <i class="bi bi-trash3-fill"></i>
+                            </a>
+                        </div>
+
+                        <!-- Visual Header Section -->
+                        <div class="opp-card-visual">
+                            @{
+                                var iconClass = "bi-globe";
+                                if (item.ClubName.Contains("Social")) iconClass = "bi-people-fill";
+                                else if (item.ClubName.Contains("Tech")) iconClass = "bi-cpu-fill";
+                                else if (item.ClubName.Contains("Medical")) iconClass = "bi-heart-pulse-fill";
+                                else if (item.ClubName.Contains("Environment")) iconClass = "bi-leaf-fill";
+                            }
+                            <i class="bi @iconClass opp-visual-icon"></i>
+                            <div class="opp-badge-floating">
+                                @item.ClubName
+                            </div>
+                        </div>
+
+                        <!-- Content Section -->
+                        <div class="opp-content-area">
+                            <h2 class="opp-title-main">@item.Title</h2>
+                            <p class="opp-desc-main">@item.Description</p>
+                            
+                            <!-- Glass Quick Info Grid -->
+                            <div class="opp-quick-info">
+                                <div class="info-glass-box">
+                                    <i class="bi bi-calendar-check text-success"></i>
+                                    <span>@item.EventDate.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="info-glass-box">
+                                    <i class="bi bi-person-plus text-warning"></i>
+                                    <span>@item.AvailableSeats Seats</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="opp-footer-premium">
+                            <div class="d-flex gap-3">
+                                <a asp-action="Create" asp-controller="VolunteerApplications" asp-route-opportunityId="@item.OppID" 
+                                   class="btn-premium-apply">
+                                    Apply Now <i class="bi bi-arrow-right"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.OppID" 
+                                   class="btn-premium-details">
+                                    Details
+                                </a>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <div class="animate-fade-up">
+                    <i class="bi bi-search display-1 text-success opacity-25"></i>
+                    <h2 class="mt-4 fw-bold text-success">No results found</h2>
+                    <p class="text-muted fs-5">Try different keywords or filters.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

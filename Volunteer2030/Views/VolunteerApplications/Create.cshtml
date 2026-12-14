@@ -1,0 +1,75 @@
+@model Volunteer2030.Models.VolunteerApplication
+
+@{
+    ViewData["Title"] = "Apply Now";
+    ViewBag.ParentTitle = "Volunteer Opportunities";
+    ViewBag.ParentController = "Opportunities";
+    ViewBag.ParentAction = "Index";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 animate-fade-up">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <!-- Decorative Top Bar -->
+                <div style="height: 6px; background: linear-gradient(90deg, #006C35, #D4AF37);"></div>
+                
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <i class="bi bi-person-badge text-success display-3"></i>
+                        <h2 class="fw-bold text-success mt-3">Volunteer Application</h2>
+                        <p class="text-muted">Fill out the form below to join this impactful journey.</p>
+                    </div>
+
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <!-- Full Name -->
+                        <div class="mb-4">
+                            <label asp-for="ApplicantName" class="form-label fw-bold small text-uppercase text-muted">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-success"></i></span>
+                                <input asp-for="ApplicantName" class="form-control border-start-0 bg-light py-2" placeholder="Enter your full name" lang="en-US" dir="ltr" />
+                            </div>
+                            <span asp-validation-for="ApplicantName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="mb-4">
+                            <label asp-for="ApplicantEmail" class="form-label fw-bold small text-uppercase text-muted">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-success"></i></span>
+                                <input asp-for="ApplicantEmail" type="email" class="form-control border-start-0 bg-light py-2" placeholder="example@kfu.edu.sa" lang="en-US" dir="ltr" />
+                            </div>
+                            <span asp-validation-for="ApplicantEmail" class="text-danger small"></span>
+                        </div>
+
+                        <!-- CV Upload -->
+                        <div class="mb-5">
+                            <label asp-for="CV_File" class="form-label fw-bold small text-uppercase text-muted">Your CV (PDF Format)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-file-earmark-pdf text-success"></i></span>
+                                <input asp-for="CV_File" type="file" class="form-control border-start-0 bg-light py-2" accept=".pdf" lang="en-US" dir="ltr" />
+                            </div>
+                            <div class="form-text small"><i class="bi bi-info-circle me-1"></i> Please upload a professional PDF resume.</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 pt-4 border-top">
+                            <button type="submit" class="btn btn-success px-5 py-3 fw-bold rounded-pill shadow-lg transition-all hover-up">
+                                Submit Application <i class="bi bi-check-circle ms-2"></i>
+                            </button>
+                            <a asp-controller="Opportunities" asp-action="Index" class="btn btn-outline-secondary px-4 py-3 fw-bold rounded-pill transition-all">
+                                <i class="bi bi-arrow-left me-2"></i>Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

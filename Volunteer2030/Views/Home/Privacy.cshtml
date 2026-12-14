@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <!-- Top Accent Bar -->
+                <div style="height: 6px; background: linear-gradient(90deg, #006C35, #D4AF37);"></div>
+                
+                <div class="card-body p-5">
+                    <div class="text-center mb-5 animate-fade-up">
+                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-3">
+                            <i class="bi bi-calendar-check me-1"></i> Last Updated: May 02, 2026
+                        </span>
+                        <p class="lead text-muted mx-auto" style="max-width: 600px;">Your trust is our top priority. We are committed to protecting your personal data with the highest security standards.</p>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <!-- Section 1 -->
+                        <div class="col-12 animate-fade-up delay-1">
+                            <div class="p-4 rounded-4 border-start border-4 border-success bg-light bg-opacity-50 h-100 transition-all hover-shadow">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success text-white p-2 rounded-3 me-3">
+                                        <i class="bi bi-clipboard-data fs-4"></i>
+                                    </div>
+                                    <h4 class="mb-0 fw-bold" style="color: #006C35;">1. Information Collection</h4>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">We collect information that you provide directly to us when registering for volunteer opportunities, such as your name, email address, and skills. This helps our intelligent systems match you with the best activities aligned with your profile.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 2 -->
+                        <div class="col-12 animate-fade-up delay-2">
+                            <div class="p-4 rounded-4 border-start border-4 border-success bg-light bg-opacity-50 h-100 transition-all hover-shadow">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success text-white p-2 rounded-3 me-3">
+                                        <i class="bi bi-shield-lock fs-4"></i>
+                                    </div>
+                                    <h4 class="mb-0 fw-bold" style="color: #006C35;">2. Data Protection</h4>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">Your personal data is securely stored in our encrypted systems. We implement strict, modern security protocols to protect your information against unauthorized access, alteration, or disclosure at all times.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <div class="col-12 animate-fade-up delay-3">
+                            <div class="p-4 rounded-4 border-start border-4 border-success bg-light bg-opacity-50 h-100 transition-all hover-shadow">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success text-white p-2 rounded-3 me-3">
+                                        <i class="bi bi-share fs-4"></i>
+                                    </div>
+                                    <h4 class="mb-0 fw-bold" style="color: #006C35;">3. Information Sharing</h4>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">We do not sell, trade, or rent your personal identification information to any third parties. Your data is strictly used to facilitate your participation in volunteering activities aligned with the Saudi Vision 2030 goals.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 text-center border-top animate-fade-up delay-3">
+                        <div class="bg-warning bg-opacity-10 p-4 rounded-4 d-inline-block">
+                            <p class="mb-0 text-dark fw-medium">
+                                <i class="bi bi-info-circle-fill text-warning me-2"></i>
+                                Questions about our policy? Reach out via our 
+                                <a asp-controller="Contact" asp-action="Index" class="text-success fw-bold text-decoration-none border-bottom border-success">Contact Us</a> page.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary px-5 py-2 fw-bold rounded-pill shadow-sm transition-all hover-up">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-all { transition: all 0.3s ease; }
+    .hover-shadow:hover { 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+        background-color: #fff !important;
+        transform: translateX(5px);
+    }
+    .hover-up:hover { transform: translateY(-3px); }
+</style>

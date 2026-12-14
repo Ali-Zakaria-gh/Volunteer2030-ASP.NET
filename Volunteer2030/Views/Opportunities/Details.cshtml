@@ -1,0 +1,105 @@
+@model Volunteer2030.Models.Opportunity
+
+@{
+    ViewData["Title"] = "Details";
+    ViewBag.ParentTitle = "Volunteer Opportunities";
+    ViewBag.ParentController = "Opportunities";
+    ViewBag.ParentAction = "Index";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 animate-fade-up">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <!-- Decorative Top Bar -->
+                <div style="height: 6px; background: linear-gradient(90deg, #006C35, #D4AF37);"></div>
+                
+                <div class="card-body p-5">
+                    <div class="row g-5">
+                        <!-- Left Column: Image/Banner Placeholder -->
+                        <div class="col-md-4">
+                            <div class="rounded-4 bg-success bg-opacity-10 d-flex align-items-center justify-content-center" style="height: 300px; border: 2px dashed rgba(0, 108, 53, 0.2);">
+                                <div class="text-center">
+                                    <i class="bi bi-stars text-success display-1 mb-3"></i>
+                                    <h6 class="text-success fw-bold">Official Opportunity</h6>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-3 bg-light rounded-4 text-center">
+                                <span class="badge bg-white text-success border border-success border-opacity-25 px-3 py-2 rounded-pill fw-bold shadow-sm w-100 mb-2">
+                                    <i class="bi bi-building me-1 text-gold"></i> @Model.ClubName
+                                </span>
+                                <p class="small text-muted mb-0"><i class="bi bi-shield-check me-1"></i> Verified by Volunteer2030</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Details -->
+                        <div class="col-md-8">
+                            <h2 class="fw-bold text-success mb-3">@Model.Title</h2>
+                            <p class="lead text-muted lh-lg mb-5">@Model.Description</p>
+
+                            <div class="row g-4 mb-5">
+                                <div class="col-sm-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3">
+                                            <i class="bi bi-calendar-event fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted text-uppercase fw-bold d-block">Event Date</small>
+                                            <span class="fw-bold">@Model.EventDate.ToString("MMMM dd, yyyy")</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3">
+                                            <i class="bi bi-people fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted text-uppercase fw-bold d-block">Available Seats</small>
+                                            <span class="fw-bold">@Model.AvailableSeats Positions</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3">
+                                            <i class="bi bi-clock fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted text-uppercase fw-bold d-block">Duration</small>
+                                            <span class="fw-bold">Flexible Hours</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3">
+                                            <i class="bi bi-geo fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted text-uppercase fw-bold d-block">Location</small>
+                                            <span class="fw-bold">King Faisal University</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-flex gap-3 pt-4 border-top">
+                                <a asp-controller="VolunteerApplications" asp-action="Create" class="btn btn-success px-5 py-3 fw-bold rounded-pill shadow-lg transition-all hover-up btn-apply">
+                                    Apply Now <i class="bi bi-rocket-takeoff ms-2"></i>
+                                </a>
+                                <a asp-action="Index" class="btn btn-outline-secondary px-4 py-3 fw-bold rounded-pill transition-all">
+                                    <i class="bi bi-arrow-left me-2"></i>Back to List
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@Model?.OppID" class="btn btn-light px-4 py-3 text-primary border rounded-pill transition-all fw-bold">
+                                    <i class="bi bi-pencil-square me-2"></i>Edit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

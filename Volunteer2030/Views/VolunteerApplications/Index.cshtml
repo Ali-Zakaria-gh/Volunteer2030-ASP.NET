@@ -1,0 +1,80 @@
+@model IEnumerable<Volunteer2030.Models.VolunteerApplication>
+@{
+    ViewData["Title"] = "Manage Applicants";
+    // Parent defaults to Home if not specified
+}
+
+<div class="container mb-5">
+    <div class="d-flex justify-content-end mb-4">
+        <a asp-controller="AdminDashboard" asp-action="Index" class="btn btn-outline-secondary px-4 fw-bold rounded-pill shadow-sm transition-all"><i class="bi bi-arrow-left me-2"></i>Back to Dashboard</a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden animate-fade-up">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table premium-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Applicant Name</th>
+                            <th>Status</th>
+                            <th>CV Document</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="fw-bold text-dark">@item.ApplicantName</div>
+                                    <div class="small text-muted fw-normal"><i class="bi bi-envelope me-1"></i>@item.ApplicantEmail</div>
+                                </td>
+                                <td>
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <span class="badge-pill-custom status-pending"><i class="bi bi-hourglass-split"></i> Pending</span>
+                                    }
+                                    else if (item.Status == "Approved")
+                                    {
+                                        <span class="badge-pill-custom status-approved"><i class="bi bi-check-circle"></i> Approved</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.CV_Path))
+                                    {
+                                        <div class="d-flex gap-2">
+                                            <a href="@item.CV_Path" target="_blank" class="cv-link cv-view" title="View CV">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="DownloadCV" asp-route-id="@item.Id" class="cv-link cv-download" title="Download CV">
+                                                <i class="bi bi-download"></i>
+                                            </a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-muted"><i class="bi bi-file-earmark-x me-1"></i>No File</span>
+                                    }
+                                </td>
+                                <td class="text-center pe-4">
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <form asp-controller="VolunteerApplications" asp-action="ApproveApplication" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-success btn-sm rounded-pill px-4 fw-bold shadow-sm">
+                                                Approve <i class="bi bi-check-lg ms-1"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success small fw-bold"><i class="bi bi-patch-check"></i> Finalized</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

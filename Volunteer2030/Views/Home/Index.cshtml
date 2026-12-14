@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="hero-section text-center text-white">
+    <!-- Floating Background Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-panel animate-fade-up">
+                    <h1 class="display-3 text-white fw-bold mb-4" style="text-shadow: 0 4px 15px rgba(0,0,0,0.4);">
+                        <span class="text-gold">Ambition</span> as High as the Sky
+                    </h1>
+                    <p class="lead mb-5 fs-4" style="color: rgba(255,255,255,0.95); font-weight: 300;">
+                        "Volunteer2030" is your gateway to contributing to the goal of <span class="fw-bold">1 million volunteers</span> as part of Saudi Vision 2030.
+                    </p>
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a asp-controller="Opportunities" asp-action="Index" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold d-flex align-items-center gap-2 transition-all hover-up">
+                            <i class="bi bi-search"></i> Browse Opportunities
+                        </a>
+                        <a asp-controller="Home" asp-action="Privacy" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold d-flex align-items-center gap-2 transition-all hover-up" style="border-width: 2px;">
+                            <i class="bi bi-info-circle"></i> Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5 py-4">
+    <div class="row text-center g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="p-5 border-0 bg-white h-100 card-hover animate-fade-up delay-1">
+                <div class="mb-4 text-success" style="font-size: 3rem;">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+                <h3 class="h4 mb-3" style="color: var(--kfu-green-dark);">Our Mission</h3>
+                <p class="text-muted" style="line-height: 1.8;">
+                    Empowering King Faisal University students to leave a positive mark on their community through high-quality volunteering opportunities.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="p-5 border-0 bg-white h-100 card-hover animate-fade-up delay-2">
+                <div class="mb-4 text-success" style="font-size: 3rem;">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+                <h3 class="h4 mb-3" style="color: var(--kfu-green-dark);">Our Goals</h3>
+                <ul class="text-muted list-unstyled text-start d-inline-block" style="line-height: 1.8;">
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Promote digital volunteering culture.</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Connect students with student clubs.</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Document and track volunteer hours.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="p-5 border-0 bg-white h-100 card-hover animate-fade-up delay-3">
+                <div class="mb-4 text-success" style="font-size: 3rem;">
+                    <i class="bi bi-globe-americas"></i>
+                </div>
+                <h3 class="h4 mb-3" style="color: var(--kfu-green-dark);">Vision 2030</h3>
+                <p class="text-muted" style="line-height: 1.8;">
+                    We strive for a vibrant society where every individual contributes their skills and energy toward a solid national foundation.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

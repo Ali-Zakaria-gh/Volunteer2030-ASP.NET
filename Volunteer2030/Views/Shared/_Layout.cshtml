@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Volunteer2030</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Flatpickr (Professional Date Picker) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_green.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Site Map Implementation -->
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark sticky-top mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-globe-americas me-2"></i>Volunteer2030
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Opportunities" ? "active" : "")" asp-controller="Opportunities" asp-action="Index">
+                                <i class="bi bi-briefcase me-1"></i> Opportunities
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Contact" ? "active" : "")" asp-controller="Contact" asp-action="Index">
+                                <i class="bi bi-envelope me-1"></i> Contact Us
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Privacy" ? "active" : "")" asp-controller="Home" asp-action="Privacy">
+                                <i class="bi bi-shield-check me-1"></i> Privacy
+                            </a>
+                        </li>
+                        <!-- Admin Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-warning fw-bold @(ViewContext.RouteData.Values["Controller"]?.ToString() == "AdminDashboard" || ViewContext.RouteData.Values["Controller"]?.ToString() == "VolunteerApplications" ? "active" : "")" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-shield-lock me-1"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-controller="AdminDashboard" asp-action="Index"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-controller="VolunteerApplications" asp-action="Index"><i class="bi bi-people me-2"></i> Manage Applications</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (ViewContext.RouteData.Values["Controller"]?.ToString() != "Home" || ViewContext.RouteData.Values["Action"]?.ToString() != "Index")
+    {
+        <div class="page-banner text-center text-white mb-5 animate-fade-up">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-3">@ViewData["Title"]</h2>
+                <nav aria-label="breadcrumb" class="breadcrumb-glass">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door-fill"></i> Home</a></li>
+                        @if (ViewBag.ParentTitle != null)
+                        {
+                            <li class="breadcrumb-item"><a asp-controller="@ViewBag.ParentController" asp-action="@ViewBag.ParentAction">@ViewBag.ParentTitle</a></li>
+                        }
+                        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    }
+
+    <div class="container my-3">
+        <main role="main" class="pb-3">
+            <!-- CRITICAL: This is the missing call that caused the error[cite: 1] -->
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <footer class="animate-fade-up">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Branding -->
+                <div class="col-lg-5">
+                    <h5 class="navbar-brand text-gold mb-3 d-inline-block p-0">
+                        <i class="bi bi-globe-americas me-2"></i>Volunteer2030
+                    </h5>
+                    <p class="mt-3 lh-lg" style="max-width: 400px; opacity: 0.8;">Empowering individuals to contribute to society and achieve the goals of Saudi Vision 2030 through impactful volunteering opportunities.</p>
+                </div>
+                <!-- Links -->
+                <div class="col-md-4 col-lg-3">
+                    <h5>Quick Links</h5>
+                    <ul class="nav flex-column mt-3">
+                        <li class="nav-item"><a class="nav-link text-light opacity-75" asp-controller="Home" asp-action="Index"><i class="bi bi-chevron-right me-2 text-gold small"></i>Home</a></li>
+                        <li class="nav-item"><a class="nav-link text-light opacity-75" asp-controller="Opportunities" asp-action="Index"><i class="bi bi-chevron-right me-2 text-gold small"></i>Opportunities</a></li>
+                        <li class="nav-item"><a class="nav-link text-light opacity-75" asp-controller="Contact" asp-action="Index"><i class="bi bi-chevron-right me-2 text-gold small"></i>Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link text-light opacity-75" asp-controller="Home" asp-action="Privacy"><i class="bi bi-chevron-right me-2 text-gold small"></i>Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Social -->
+                <div class="col-md-4 col-lg-4">
+                    <h5>Follow Us</h5>
+                    <p class="opacity-75 mt-3 mb-4">Stay updated with our latest activities and programs on social media.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-icon" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright Strip -->
+        <div class="copyright-bar text-center">
+            <div class="container">
+                <p class="mb-0 opacity-75">&copy; 2026 - <span class="text-gold fw-bold">Volunteer2030 Platform</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <!-- Required for Validation and Scripts in child views[cite: 1] -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Tamouh AI Floating Button (Disabled in Public Release) -->
+    <div id="ai-chat" style="position: fixed; bottom: 30px; right: 30px; z-index: 1000;">
+        <button onclick="toggleChat()" class="btn btn-secondary rounded-circle shadow-lg d-flex align-items-center justify-content-center" title="Tamouh AI Assistant (Disabled in Public Release)" style="width: 70px; height: 70px; border: 3px solid #D4AF37;">
+            <i class="bi bi-robot fs-2 text-white"></i>
+        </button>
+        <div id="chat-window" class="card d-none shadow-lg border-0 rounded-4" style="position: absolute; bottom: 90px; right: 0; width: 350px;">
+            <div class="card-header bg-secondary text-white fw-bold rounded-top-4 d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-robot me-2"></i> Tamouh Assistant <span class="badge bg-warning text-dark ms-1">Disabled</span></span>
+                <button type="button" class="btn-close btn-close-white" onclick="toggleChat()"></button>
+            </div>
+            <div class="card-body bg-light" id="chat-body" style="height: 220px; overflow-y: auto;">
+                <div class="mb-3 d-flex">
+                    <div class="bg-white p-3 rounded-3 shadow-sm border-start border-warning border-4" style="max-width: 95%;">
+                        <p class="small mb-1 fw-bold text-dark">AI Assistant Disabled</p>
+                        <p class="small mb-0 text-muted">Tamouh AI Assistant is disabled in this public GitHub release so no API keys are exposed. See <code>README.md</code> for instructions on enabling it locally with your own Gemini API key.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-0 rounded-bottom-4 p-3">
+                <form id="chat-form" class="input-group">
+                    <input type="text" id="chat-input" class="form-control rounded-start-pill" placeholder="AI assistant is disabled..." disabled />
+                    <button type="submit" class="btn btn-secondary rounded-end-pill" disabled><i class="bi bi-send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Force English Culture Cookie for ASP.NET Core
+        document.cookie = ".AspNetCore.Culture=c%3Den-US%7Cuic%3Den-US;path=/;SameSite=Lax";
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            // Initialize Flatpickr for all date inputs
+            flatpickr(".datepicker", {
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "F j, Y",
+                allowInput: true,
+                locale: "en",
+                onReady: function(s, d, instance) {
+                    const yearInput = instance.calendarContainer.querySelector(".cur-year");
+                    if (yearInput) yearInput.type = "text";
+                },
+                onMonthChange: function(s, d, instance) {
+                    setTimeout(() => {
+                        const yearInput = instance.calendarContainer.querySelector(".cur-year");
+                        if (yearInput) yearInput.type = "text";
+                    }, 5);
+                }
+            });
+
+            // Force Western Digits (English) on all inputs
+            const forceEnglishDigits = (e) => {
+                const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+                const westernDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                
+                let value = e.target.value;
+                for (let i = 0; i < 10; i++) {
+                    value = value.replace(new RegExp(arabicDigits[i], 'g'), westernDigits[i]);
+                }
+                e.target.value = value;
+            };
+
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', forceEnglishDigits);
+                input.addEventListener('paste', forceEnglishDigits);
+            });
+        });
+
+        let chatHistory = [];
+
+        function toggleChat() {
+            document.getElementById('chat-window').classList.toggle('d-none');
+        }
+
+        document.getElementById('chat-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const inputField = document.getElementById('chat-input');
+            const message = inputField.value;
+            if (!message) return;
+
+            const chatBody = document.getElementById('chat-body');
+
+            // Add user message to UI
+            chatBody.innerHTML += `
+                <div class="mb-3 d-flex justify-content-end">
+                    <div class="bg-success text-white p-3 rounded-3 shadow-sm" style="max-width: 85%;">
+                        <p class="small mb-0">${message}</p>
+                    </div>
+                </div>`;
+            
+            inputField.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                // Call API with context history
+                const response = await fetch('/api/TamouhAgent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message, history: chatHistory })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Maintain conversation context
+                    chatHistory.push({ role: "user", content: message });
+                    chatHistory.push({ role: "assistant", content: data.response });
+
+                    // Format Markdown (Bold and NewLines)
+                    let formattedResponse = data.response.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    formattedResponse = formattedResponse.replace(/\n/g, '<br/>');
+
+                    // Add bot message to UI
+                    chatBody.innerHTML += `
+                        <div class="mb-3 d-flex">
+                            <div class="bg-white p-3 rounded-3 shadow-sm border-start border-warning border-4" style="max-width: 85%;">
+                                <p class="small mb-0 text-dark">${formattedResponse}</p>
+                            </div>
+                        </div>`;
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+            }
+            chatBody.scrollTop = chatBody.scrollHeight;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿CREATE TABLE Users (
+    UserID INT PRIMARY KEY IDENTITY(1,1),
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) UNIQUE NOT NULL,
+    Password NVARCHAR(100) NOT NULL,
+    UserRole NVARCHAR(20) DEFAULT 'Student'
+);
+
+CREATE TABLE Opportunities (
+    OppID INT PRIMARY KEY IDENTITY(1,1),
+    Title NVARCHAR(200) NOT NULL,
+    Description NVARCHAR(MAX),
+    ClubName NVARCHAR(100),
+    EventDate DATETIME,
+    AvailableSeats INT
+);
+
+CREATE TABLE Applications (
+    AppID INT PRIMARY KEY IDENTITY(1,1),
+    UserID INT FOREIGN KEY REFERENCES Users(UserID),
+    OppID INT FOREIGN KEY REFERENCES Opportunities(OppID),
+    ApplicationDate DATETIME DEFAULT GETDATE(),
+    CV_Path NVARCHAR(MAX),
+    Status NVARCHAR(50) DEFAULT 'Pending'
+);
